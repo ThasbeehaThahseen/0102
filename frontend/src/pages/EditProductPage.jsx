@@ -446,7 +446,8 @@ export const EditProductPage = () => {
         available_colors: formData.availableColors,
         sizes: formData.sizes,
         price: formData.price,
-        is_new_arrival: formData.isFreshArrival
+        is_new_arrival: formData.isFreshArrival,
+        show_in_fresh_arrivals: formData.showInFreshArrivals
       };
 
       await axios.put(`${API}/products/${productId}`, productData, {
