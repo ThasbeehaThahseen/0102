@@ -151,6 +151,7 @@ export const EditProductPage = () => {
         detailedDescription: product.description || '',
         price: product.price || 0,
         isFreshArrival: product.is_new_arrival || false,
+        showInFreshArrivals: product.show_in_fresh_arrivals || false,
         category: product.category || '',
         subcategory: product.subcategory || '',
         gender: product.gender || '',
