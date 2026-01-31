@@ -634,6 +634,18 @@ export const EditProductPage = () => {
                   The website will auto-detect the color. Confirm or change it.
                 </p>
                 
+                {/* Show uploaded image */}
+                {formData.images.length > 0 && (
+                  <div className="preview-image-container">
+                    <img 
+                      src={formData.images.find(img => img.is_primary)?.url || formData.images[0].url} 
+                      alt="Product preview" 
+                      className="preview-image"
+                      style={{ maxWidth: '300px', maxHeight: '300px', objectFit: 'contain', margin: '20px auto', display: 'block', border: '2px solid #e5e7eb', borderRadius: '8px' }}
+                    />
+                  </div>
+                )}
+                
                 <Button 
                   onClick={detectColorFromImage} 
                   disabled={detectingColor || formData.images.length === 0}
@@ -654,17 +666,17 @@ export const EditProductPage = () => {
                   <div className="colors-palette">
                     {colors.slice(0, 50).map((color) => (
                       <div
-                        key={color}
-                        className={`color-option ${formData.primaryColor === color ? 'selected' : ''}`}
-                        onClick={() => setFormData({ ...formData, primaryColor: color })}
-                        data-testid={`color-${color}`}
-                        title={color}
+                        key={color.name || color}
+                        className={`color-option ${formData.primaryColor === (color.name || color) ? 'selected' : ''}`}
+                        onClick={() => setFormData({ ...formData, primaryColor: color.name || color })}
+                        data-testid={`color-${color.name || color}`}
+                        title={color.name || color}
                       >
                         <div 
                           className="color-swatch"
-                          style={{ backgroundColor: color.toLowerCase() }}
+                          style={{ backgroundColor: color.hex || color.toLowerCase() }}
                         />
-                        <span className="color-name">{color}</span>
+                        <span className="color-name">{color.name || color}</span>
                       </div>
                     ))}
                   </div>
