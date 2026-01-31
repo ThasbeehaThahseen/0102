@@ -697,6 +697,18 @@ export const EditProductPage = () => {
               <div className="step-content" data-testid="step-other-colors">
                 <p className="step-instruction">Is this product available in other colors?</p>
                 
+                {/* Show uploaded image */}
+                {formData.images.length > 0 && (
+                  <div className="preview-image-container">
+                    <img 
+                      src={formData.images.find(img => img.is_primary)?.url || formData.images[0].url} 
+                      alt="Product preview" 
+                      className="preview-image"
+                      style={{ maxWidth: '300px', maxHeight: '300px', objectFit: 'contain', margin: '20px auto', display: 'block', border: '2px solid #e5e7eb', borderRadius: '8px' }}
+                    />
+                  </div>
+                )}
+                
                 <div className="yes-no-buttons">
                   <Button
                     variant={formData.hasOtherColors ? "default" : "outline"}
@@ -720,18 +732,18 @@ export const EditProductPage = () => {
                     <div className="colors-palette">
                       {colors.map((color) => (
                         <div
-                          key={color}
-                          className={`color-option ${formData.availableColors.includes(color) ? 'selected' : ''}`}
-                          onClick={() => toggleColor(color)}
-                          data-testid={`available-color-${color}`}
-                          title={color}
+                          key={color.name || color}
+                          className={`color-option ${formData.availableColors.includes(color.name || color) ? 'selected' : ''}`}
+                          onClick={() => toggleColor(color.name || color)}
+                          data-testid={`available-color-${color.name || color}`}
+                          title={color.name || color}
                         >
                           <div 
                             className="color-swatch"
-                            style={{ backgroundColor: color.toLowerCase() }}
+                            style={{ backgroundColor: color.hex || color.toLowerCase() }}
                           />
-                          <span className="color-name">{color}</span>
-                          {formData.availableColors.includes(color) && (
+                          <span className="color-name">{color.name || color}</span>
+                          {formData.availableColors.includes(color.name || color) && (
                             <Check className="color-check" size={16} />
                           )}
                         </div>
