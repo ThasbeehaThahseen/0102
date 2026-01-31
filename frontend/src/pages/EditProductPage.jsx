@@ -83,6 +83,7 @@ export const EditProductPage = () => {
     detailedDescription: '',
     price: 0,
     isFreshArrival: false,
+    showInFreshArrivals: false,
     category: '',
     subcategory: '',
     gender: '',
