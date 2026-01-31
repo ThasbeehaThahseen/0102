@@ -400,9 +400,9 @@ export const EditProductPage = () => {
       generateDescription();
     }
     if (canProceedToNextStep()) {
-      // If editing from preview, return to preview (step 9)
+      // If editing from preview, return to preview (step 10)
       if (editingFromPreview) {
-        setCurrentStep(9);
+        setCurrentStep(10);
         setEditingFromPreview(false);
       } else {
         setCurrentStep(currentStep + 1);
