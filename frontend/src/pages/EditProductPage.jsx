@@ -896,33 +896,59 @@ export const EditProductPage = () => {
               </div>
             )}
 
-            {/* Step 8: Fresh Arrivals */}
+            {/* Step 8: Fresh Arrival Tag */}
             {currentStep === 8 && (
-              <div className="step-content" data-testid="step-fresh-arrivals">
+              <div className="step-content" data-testid="step-fresh-arrival-tag">
                 <p className="step-instruction">
-                  Do you want to add the "Fresh Arrivals" tag to this product?
+                  Do you want to add the "Fresh Arrival" tag to this product?
+                </p>
+                <p className="step-note">
+                  This tag will be shown at the top-right corner of the product card.
                 </p>
                 
                 <div className="switch-container">
                   <Switch
                     checked={formData.isFreshArrival}
                     onCheckedChange={(checked) => setFormData({ ...formData, isFreshArrival: checked })}
-                    data-testid="fresh-arrival-switch"
+                    data-testid="fresh-arrival-tag-switch"
                   />
-                  <Label>Add to Fresh Arrivals</Label>
+                  <Label>Add "Fresh Arrival" Tag</Label>
                 </div>
 
                 {formData.isFreshArrival && (
                   <div className="fresh-arrival-info">
-                    <p>✓ Product will be tagged as "Fresh Arrival"</p>
-                    <p>✓ Product will appear in the Fresh Arrivals section on homepage</p>
+                    <p>✓ Product will display a "Fresh Arrival" tag on its card</p>
                   </div>
                 )}
               </div>
             )}
 
-            {/* Step 9: Preview */}
+            {/* Step 9: Show in Fresh Arrivals Section */}
             {currentStep === 9 && (
+              <div className="step-content" data-testid="step-show-in-fresh-arrivals">
+                <p className="step-instruction">
+                  Do you want this product to appear in the "Fresh Arrivals" section on the homepage?
+                </p>
+                
+                <div className="switch-container">
+                  <Switch
+                    checked={formData.showInFreshArrivals}
+                    onCheckedChange={(checked) => setFormData({ ...formData, showInFreshArrivals: checked })}
+                    data-testid="show-in-fresh-arrivals-switch"
+                  />
+                  <Label>Show in Fresh Arrivals Section</Label>
+                </div>
+
+                {formData.showInFreshArrivals && (
+                  <div className="fresh-arrival-info">
+                    <p>✓ Product will appear in the Fresh Arrivals section on the homepage</p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Step 10: Preview */}
+            {currentStep === 10 && (
               <div className="step-content preview-content" data-testid="step-preview">
                 <h3>Product Preview</h3>
                 <p className="preview-instruction">Review all details before publishing</p>
