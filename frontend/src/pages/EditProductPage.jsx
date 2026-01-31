@@ -83,7 +83,6 @@ export const EditProductPage = () => {
     detailedDescription: '',
     price: 0,
     isFreshArrival: false,
-    showInFreshArrivals: false,
     category: '',
     subcategory: '',
     gender: '',
@@ -151,7 +150,6 @@ export const EditProductPage = () => {
         detailedDescription: product.description || '',
         price: product.price || 0,
         isFreshArrival: product.is_new_arrival || false,
-        showInFreshArrivals: product.show_in_fresh_arrivals || false,
         category: product.category || '',
         subcategory: product.subcategory || '',
         gender: product.gender || '',
@@ -390,9 +388,7 @@ export const EditProductPage = () => {
         return formData.detailedDescription !== '';
       case 7: // Price
         return formData.price > 0;
-      case 8: // Fresh Arrival Tag
-        return true;
-      case 9: // Show in Fresh Arrivals
+      case 8: // Fresh Arrivals
         return true;
       default:
         return true;
@@ -404,9 +400,9 @@ export const EditProductPage = () => {
       generateDescription();
     }
     if (canProceedToNextStep()) {
-      // If editing from preview, return to preview (step 10)
+      // If editing from preview, return to preview (step 9)
       if (editingFromPreview) {
-        setCurrentStep(10);
+        setCurrentStep(9);
         setEditingFromPreview(false);
       } else {
         setCurrentStep(currentStep + 1);
@@ -424,7 +420,7 @@ export const EditProductPage = () => {
     if (currentStep > 0) {
       // If editing from preview, return to preview instead of previous step
       if (editingFromPreview) {
-        setCurrentStep(10);
+        setCurrentStep(9);
         setEditingFromPreview(false);
       } else {
         setCurrentStep(currentStep - 1);
@@ -448,8 +444,7 @@ export const EditProductPage = () => {
         available_colors: formData.availableColors,
         sizes: formData.sizes,
         price: formData.price,
-        is_new_arrival: formData.isFreshArrival,
-        show_in_fresh_arrivals: formData.showInFreshArrivals
+        is_new_arrival: formData.isFreshArrival
       };
 
       await axios.put(`${API}/products/${productId}`, productData, {
@@ -639,18 +634,6 @@ export const EditProductPage = () => {
                   The website will auto-detect the color. Confirm or change it.
                 </p>
                 
-                {/* Show uploaded image */}
-                {formData.images.length > 0 && (
-                  <div className="preview-image-container">
-                    <img 
-                      src={formData.images.find(img => img.is_primary)?.url || formData.images[0].url} 
-                      alt="Product preview" 
-                      className="preview-image"
-                      style={{ maxWidth: '300px', maxHeight: '300px', objectFit: 'contain', margin: '20px auto', display: 'block', border: '2px solid #e5e7eb', borderRadius: '8px' }}
-                    />
-                  </div>
-                )}
-                
                 <Button 
                   onClick={detectColorFromImage} 
                   disabled={detectingColor || formData.images.length === 0}
@@ -671,17 +654,17 @@ export const EditProductPage = () => {
                   <div className="colors-palette">
                     {colors.slice(0, 50).map((color) => (
                       <div
-                        key={color.name || color}
-                        className={`color-option ${formData.primaryColor === (color.name || color) ? 'selected' : ''}`}
-                        onClick={() => setFormData({ ...formData, primaryColor: color.name || color })}
-                        data-testid={`color-${color.name || color}`}
-                        title={color.name || color}
+                        key={color}
+                        className={`color-option ${formData.primaryColor === color ? 'selected' : ''}`}
+                        onClick={() => setFormData({ ...formData, primaryColor: color })}
+                        data-testid={`color-${color}`}
+                        title={color}
                       >
                         <div 
                           className="color-swatch"
-                          style={{ backgroundColor: color.hex || color.toLowerCase() }}
+                          style={{ backgroundColor: color.toLowerCase() }}
                         />
-                        <span className="color-name">{color.name || color}</span>
+                        <span className="color-name">{color}</span>
                       </div>
                     ))}
                   </div>
@@ -701,18 +684,6 @@ export const EditProductPage = () => {
             {currentStep === 3 && (
               <div className="step-content" data-testid="step-other-colors">
                 <p className="step-instruction">Is this product available in other colors?</p>
-                
-                {/* Show uploaded image */}
-                {formData.images.length > 0 && (
-                  <div className="preview-image-container">
-                    <img 
-                      src={formData.images.find(img => img.is_primary)?.url || formData.images[0].url} 
-                      alt="Product preview" 
-                      className="preview-image"
-                      style={{ maxWidth: '300px', maxHeight: '300px', objectFit: 'contain', margin: '20px auto', display: 'block', border: '2px solid #e5e7eb', borderRadius: '8px' }}
-                    />
-                  </div>
-                )}
                 
                 <div className="yes-no-buttons">
                   <Button
@@ -737,18 +708,18 @@ export const EditProductPage = () => {
                     <div className="colors-palette">
                       {colors.map((color) => (
                         <div
-                          key={color.name || color}
-                          className={`color-option ${formData.availableColors.includes(color.name || color) ? 'selected' : ''}`}
-                          onClick={() => toggleColor(color.name || color)}
-                          data-testid={`available-color-${color.name || color}`}
-                          title={color.name || color}
+                          key={color}
+                          className={`color-option ${formData.availableColors.includes(color) ? 'selected' : ''}`}
+                          onClick={() => toggleColor(color)}
+                          data-testid={`available-color-${color}`}
+                          title={color}
                         >
                           <div 
                             className="color-swatch"
-                            style={{ backgroundColor: color.hex || color.toLowerCase() }}
+                            style={{ backgroundColor: color.toLowerCase() }}
                           />
-                          <span className="color-name">{color.name || color}</span>
-                          {formData.availableColors.includes(color.name || color) && (
+                          <span className="color-name">{color}</span>
+                          {formData.availableColors.includes(color) && (
                             <Check className="color-check" size={16} />
                           )}
                         </div>
@@ -901,59 +872,33 @@ export const EditProductPage = () => {
               </div>
             )}
 
-            {/* Step 8: Fresh Arrival Tag */}
+            {/* Step 8: Fresh Arrivals */}
             {currentStep === 8 && (
-              <div className="step-content" data-testid="step-fresh-arrival-tag">
+              <div className="step-content" data-testid="step-fresh-arrivals">
                 <p className="step-instruction">
-                  Do you want to add the "Fresh Arrival" tag to this product?
-                </p>
-                <p className="step-note">
-                  This tag will be shown at the top-right corner of the product card.
+                  Do you want to add the "Fresh Arrivals" tag to this product?
                 </p>
                 
                 <div className="switch-container">
                   <Switch
                     checked={formData.isFreshArrival}
                     onCheckedChange={(checked) => setFormData({ ...formData, isFreshArrival: checked })}
-                    data-testid="fresh-arrival-tag-switch"
+                    data-testid="fresh-arrival-switch"
                   />
-                  <Label>Add "Fresh Arrival" Tag</Label>
+                  <Label>Add to Fresh Arrivals</Label>
                 </div>
 
                 {formData.isFreshArrival && (
                   <div className="fresh-arrival-info">
-                    <p>✓ Product will display a "Fresh Arrival" tag on its card</p>
+                    <p>✓ Product will be tagged as "Fresh Arrival"</p>
+                    <p>✓ Product will appear in the Fresh Arrivals section on homepage</p>
                   </div>
                 )}
               </div>
             )}
 
-            {/* Step 9: Show in Fresh Arrivals Section */}
+            {/* Step 9: Preview */}
             {currentStep === 9 && (
-              <div className="step-content" data-testid="step-show-in-fresh-arrivals">
-                <p className="step-instruction">
-                  Do you want this product to appear in the "Fresh Arrivals" section on the homepage?
-                </p>
-                
-                <div className="switch-container">
-                  <Switch
-                    checked={formData.showInFreshArrivals}
-                    onCheckedChange={(checked) => setFormData({ ...formData, showInFreshArrivals: checked })}
-                    data-testid="show-in-fresh-arrivals-switch"
-                  />
-                  <Label>Show in Fresh Arrivals Section</Label>
-                </div>
-
-                {formData.showInFreshArrivals && (
-                  <div className="fresh-arrival-info">
-                    <p>✓ Product will appear in the Fresh Arrivals section on the homepage</p>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Step 10: Preview */}
-            {currentStep === 10 && (
               <div className="step-content preview-content" data-testid="step-preview">
                 <h3>Product Preview</h3>
                 <p className="preview-instruction">Review all details before publishing</p>
@@ -1056,22 +1001,12 @@ export const EditProductPage = () => {
 
                 <div className="preview-section">
                   <div className="preview-header">
-                    <h4>Fresh Arrival Tag</h4>
-                    <Button size="sm" variant="ghost" onClick={() => handleEditFromPreview(8)} data-testid="edit-fresh-arrival-tag">
+                    <h4>Fresh Arrival Status</h4>
+                    <Button size="sm" variant="ghost" onClick={() => handleEditFromPreview(8)} data-testid="edit-fresh-arrival">
                       <Edit2 size={16} /> Edit
                     </Button>
                   </div>
-                  <p>{formData.isFreshArrival ? 'Yes - Tag will be shown on product card' : 'No'}</p>
-                </div>
-
-                <div className="preview-section">
-                  <div className="preview-header">
-                    <h4>Show in Fresh Arrivals Section</h4>
-                    <Button size="sm" variant="ghost" onClick={() => handleEditFromPreview(9)} data-testid="edit-show-in-fresh-arrivals">
-                      <Edit2 size={16} /> Edit
-                    </Button>
-                  </div>
-                  <p>{formData.showInFreshArrivals ? 'Yes - Will appear on homepage' : 'No'}</p>
+                  <p>{formData.isFreshArrival ? 'Yes - Tagged as Fresh Arrival' : 'No'}</p>
                 </div>
 
                 <Button 
